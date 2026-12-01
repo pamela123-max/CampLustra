@@ -3,14 +3,12 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy"
+content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 
-<title>Pamela Kicińska — Marketing & Digital Portfolio</title>
-
-<meta name="description" content="Portfolio Pameli Kicińskiej. Marketing, komunikacja marek, e-commerce, kreatywność i nowe technologie.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<title>Creative Portfolio | Marketing & Innovation</title>
 
 <style>
 
@@ -20,9 +18,6 @@
     --wine: #702f40;
     --muted: #716961;
     --line: #d8d0c4;
-    --white: #fffdf9;
-    --serif: 'Playfair Display', Georgia, serif;
-    --sans: 'DM Sans', Arial, sans-serif;
 }
 
 * {
@@ -38,7 +33,7 @@ body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: var(--sans);
+    font-family: Arial, sans-serif;
     line-height: 1.7;
 }
 
@@ -47,32 +42,21 @@ a {
     text-decoration: none;
 }
 
-button, input {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-h1, h2, h3, p {
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    line-height: 1.15;
     margin: 0;
 }
 
-h1, h2, h3 {
-    font-family: var(--serif);
-    font-weight: 400;
-    line-height: 1.13;
-}
-
 h1 {
-    font-size: clamp(56px, 9vw, 125px);
-    letter-spacing: -.065em;
+    font-size: clamp(55px, 9vw, 125px);
+    letter-spacing: -0.06em;
 }
 
 h2 {
-    font-size: clamp(38px, 5.5vw, 75px);
-    letter-spacing: -.045em;
+    font-size: clamp(38px, 5vw, 75px);
+    letter-spacing: -0.045em;
 }
 
 h3 {
@@ -83,6 +67,10 @@ em {
     color: var(--wine);
 }
 
+p {
+    color: var(--muted);
+}
+
 .wrap {
     width: min(1240px, 88%);
     margin: auto;
@@ -90,13 +78,17 @@ em {
 
 .eyebrow {
     font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .19em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
+    font-weight: bold;
 }
 
-.muted {
-    color: var(--muted);
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
 }
 
 ::selection {
@@ -104,41 +96,48 @@ em {
     color: white;
 }
 
-/* PASEK POSTĘPU */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--wine);
+    outline-offset: 5px;
+}
+
+/* PASEK POSTEPU */
 
 #progress {
     position: fixed;
     top: 0;
     left: 0;
-    height: 3px;
     width: 0;
+    height: 3px;
     background: var(--wine);
     z-index: 100;
 }
 
-/* NAWIGACJA */
+/* MENU */
 
 header {
     position: sticky;
     top: 0;
+    background: var(--paper);
     z-index: 20;
-    background: rgba(247,244,237,.94);
-    backdrop-filter: blur(15px);
     border-bottom: 1px solid var(--line);
 }
 
 .navigation {
+    min-height: 78px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 78px;
-    gap: 25px;
+    gap: 20px;
 }
 
 .logo {
-    font-family: var(--serif);
+    font-family: Georgia, serif;
     font-size: 34px;
-    letter-spacing: -.09em;
+    letter-spacing: -0.08em;
 }
 
 .logo span {
@@ -147,14 +146,9 @@ header {
 
 nav {
     display: flex;
-    align-items: center;
     gap: 28px;
+    align-items: center;
     font-size: 12px;
-    font-weight: 600;
-}
-
-nav a {
-    transition: color .2s;
 }
 
 nav a:hover {
@@ -167,69 +161,58 @@ nav a:hover {
     color: var(--wine);
 }
 
-.menu-button {
+.menu {
     display: none;
-    border: 0;
     background: transparent;
+    border: 0;
 }
 
-/* HERO */
+/* STRONA POWITALNA */
 
 .hero {
     padding: 65px 0 45px;
 }
 
-.hero-top,
-.hero-bottom,
-.section-label {
+.hero-top {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-}
-
-.hero-top {
-    padding-bottom: 22px;
+    padding-bottom: 25px;
     border-bottom: 1px solid var(--line);
+    gap: 15px;
 }
 
 .hero-grid {
     display: grid;
-    grid-template-columns: 1.4fr .6fr;
-    align-items: center;
+    grid-template-columns: 1.4fr 0.6fr;
     gap: 45px;
-    padding: 65px 0;
+    align-items: center;
+    padding: 60px 0;
 }
 
 .hero-copy .eyebrow {
-    color: var(--wine);
-    margin-bottom: 20px;
     display: block;
+    margin-bottom: 20px;
+    color: var(--wine);
 }
 
 .hero-copy p {
+    font-size: 18px;
     max-width: 530px;
     margin: 25px 0 32px;
-    color: var(--muted);
-    font-size: 18px;
 }
 
 .cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 25px;
-    padding: 15px 24px;
+    display: inline-block;
     background: var(--wine);
     color: white;
-    font-weight: 600;
+    padding: 16px 25px;
     font-size: 13px;
-    border: 0;
-    transition: transform .25s, background .25s;
+    transition: background 0.3s, transform 0.3s;
 }
 
 .cta:hover {
+    background: #49212d;
     transform: translateY(-3px);
-    background: #4a202c;
 }
 
 .hero-art {
@@ -239,10 +222,17 @@ nav a:hover {
     place-items: center;
     overflow: hidden;
     background:
-        radial-gradient(ellipse at 70% 20%,
-        #e7d6c1, transparent 65%),
-        linear-gradient(140deg,
-        #a58a76, #d6c2a9, #bba18c);
+        radial-gradient(
+            ellipse at 70% 20%,
+            #eadbc5,
+            transparent 65%
+        ),
+        linear-gradient(
+            145deg,
+            #a58a76,
+            #e2cdb5,
+            #bba18c
+        );
 }
 
 .hero-art::before {
@@ -263,78 +253,75 @@ nav a:hover {
 }
 
 .monogram {
-    font-family: var(--serif);
+    font-family: Georgia, serif;
     font-size: clamp(110px, 17vw, 220px);
     color: #fff5e7;
-    letter-spacing: -.15em;
-    transform: translateX(-8%);
+    letter-spacing: -0.13em;
+    transform: translateX(-6%);
     z-index: 1;
 }
 
 .art-caption {
     position: absolute;
     bottom: 10%;
-    left: 12%;
-    right: 12%;
+    left: 10%;
+    right: 10%;
     display: flex;
     justify-content: space-between;
     font-size: 10px;
-    letter-spacing: .16em;
+    letter-spacing: 0.14em;
 }
 
 .hero-bottom {
+    display: flex;
+    justify-content: space-between;
     border-top: 1px solid var(--line);
     padding-top: 20px;
     font-size: 12px;
+    gap: 15px;
 }
 
 /* SEKCJE */
 
 .section {
-    padding: 95px 0;
+    padding: 90px 0;
     border-top: 1px solid var(--line);
 }
 
 .section-label {
-    margin-bottom: 35px;
+    display: flex;
+    justify-content: space-between;
     color: var(--wine);
+    margin-bottom: 35px;
+    gap: 15px;
 }
 
 .about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 65px;
-}
-
-.about-copy p + p {
-    margin-top: 18px;
+    gap: 60px;
 }
 
 .tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 9px;
+    gap: 10px;
     margin-top: 30px;
 }
 
 .tag {
-    padding: 8px 13px;
-    font-size: 12px;
+    padding: 7px 13px;
     border: 1px solid var(--line);
+    font-size: 12px;
 }
 
 /* PROJEKTY */
 
-.section-intro {
-    max-width: 600px;
-    margin: 20px 0 35px;
-    color: var(--muted);
-}
-
 .projects {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 40px 24px;
+    gap: 40px 25px;
+    margin-top: 35px;
 }
 
 .project-art {
@@ -343,29 +330,29 @@ nav a:hover {
     overflow: hidden;
     display: grid;
     place-items: center;
+    text-align: center;
     padding: 25px;
-    transition: transform .4s;
+    transition: transform 0.3s;
 }
 
 .project-art:hover {
     transform: translateY(-5px);
 }
 
-.project-art small {
-    position: absolute;
-    top: 18px;
-    left: 18px;
-    font-size: 10px;
-    letter-spacing: .15em;
-}
-
 .project-art strong {
-    font-family: var(--serif);
-    font-weight: 400;
+    font-family: Georgia, serif;
     font-size: clamp(35px, 5vw, 70px);
-    text-align: center;
+    font-weight: normal;
     line-height: 1.1;
     z-index: 1;
+}
+
+.project-art small {
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    font-size: 10px;
+    letter-spacing: 0.13em;
 }
 
 .project-art::before {
@@ -373,8 +360,8 @@ nav a:hover {
     position: absolute;
     inset: 12% 25%;
     border: 1px solid currentColor;
-    opacity: .25;
     border-radius: 50% 50% 0 0;
+    opacity: 0.25;
 }
 
 .p1 {
@@ -384,32 +371,25 @@ nav a:hover {
 
 .p2 {
     background: #702f40;
-    color: #f4e3d4;
+    color: #f6e8d9;
 }
 
 .p3 {
     background: #e4d7c8;
-    color: #5d4035;
+    color: #4f3a34;
 }
 
 .p4 {
-    background: #343c3e;
-    color: #ece5d9;
+    background: #30383b;
+    color: #e8e4d8;
 }
 
-.project-info {
-    padding-top: 18px;
+.project h3 {
+    margin-top: 20px;
 }
 
-.project-info .eyebrow {
-    color: var(--muted);
-    margin-bottom: 10px;
-}
-
-.project-info p {
-    color: var(--muted);
+.project p {
     font-size: 14px;
-    margin: 10px 0;
 }
 
 details {
@@ -421,149 +401,82 @@ summary {
     cursor: pointer;
     color: var(--wine);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: bold;
 }
 
 /* CREATIVE LAB */
 
-.lab-section {
+.lab {
     background: #eee7dc;
-    padding: 95px 0;
+    padding: 90px 0;
     border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
 }
 
-.lab-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 12px;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: .13em;
-    border: 1px solid var(--wine);
-    color: var(--wine);
-    margin-bottom: 20px;
-}
-
-.live-dot {
-    height: 7px;
-    width: 7px;
-    border-radius: 50%;
-    background: var(--wine);
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: .35; }
-}
-
-.lab-description {
-    max-width: 700px;
-    margin: 22px 0 35px;
-    color: var(--muted);
-}
-
-.dashboard {
-    background: var(--white);
+.lab-panel {
+    background: #fffdf9;
     border: 1px solid var(--line);
+    padding: 30px;
+    margin-top: 35px;
 }
 
-.dashboard-header {
-    padding: 25px 30px;
-    border-bottom: 1px solid var(--line);
+.lab-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 25px;
+    margin-bottom: 30px;
 }
 
-.dashboard-header h3 {
+.lab-heading h3 {
     font-size: 25px;
-}
-
-.dashboard-header p {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 5px;
 }
 
 .reset {
     background: transparent;
     border: 1px solid var(--line);
-    padding: 9px 14px;
+    padding: 10px 15px;
     font-size: 12px;
-    transition: background .2s;
 }
 
 .reset:hover {
     background: #eee7dc;
 }
 
-.dashboard-grid {
+.lab-grid {
     display: grid;
-    grid-template-columns: .85fr 1.15fr;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 35px;
 }
 
-.controls {
-    padding: 30px;
-    border-right: 1px solid var(--line);
-}
-
-.controls-title,
-.results-title {
-    font-size: 10px;
-    color: var(--muted);
-    letter-spacing: .15em;
-    font-weight: 700;
-    text-transform: uppercase;
+.control {
     margin-bottom: 25px;
 }
 
-.control-group {
-    margin-bottom: 25px;
-}
-
-.control-label {
+.control label {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 12px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: bold;
+    gap: 10px;
 }
 
-.control-value {
+.control output {
     color: var(--wine);
-    font-weight: 700;
     white-space: nowrap;
-    font-variant-numeric: tabular-nums;
 }
 
-.control-help {
+.control p {
     font-size: 11px;
-    color: var(--muted);
-    margin-top: 4px;
+    margin: 5px 0;
 }
 
 input[type="range"] {
     width: 100%;
+    margin: 15px 0 0;
     accent-color: var(--wine);
     cursor: pointer;
-    margin: 14px 0 0;
-    height: 18px;
-}
-
-.range-limits {
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    color: var(--muted);
-}
-
-.results {
-    padding: 30px;
 }
 
 .metrics {
@@ -573,134 +486,74 @@ input[type="range"] {
 }
 
 .metric {
-    padding: 19px;
+    padding: 18px;
     background: var(--paper);
-    border: 1px solid #e6dfd5;
+    border: 1px solid var(--line);
     min-width: 0;
 }
 
-.metric-label {
-    color: var(--muted);
-    font-size: 11px;
+.metric span {
     display: block;
-    margin-bottom: 5px;
+    font-size: 11px;
 }
 
-.metric-number {
-    font-family: var(--serif);
-    font-size: clamp(22px, 3vw, 34px);
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.3;
+.metric strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 3vw, 34px);
+    font-weight: normal;
+    margin-top: 5px;
     overflow-wrap: anywhere;
 }
 
 .metric.featured {
     background: var(--wine);
-    border-color: var(--wine);
-}
-
-.metric.featured .metric-label {
-    color: #e5c7ce;
-}
-
-.metric.featured .metric-number {
     color: white;
 }
 
-.metric-description {
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 6px;
-}
-
-.metric.featured .metric-description {
-    color: #e5c7ce;
-}
-
-/* LEJEK MARKETINGOWY */
-
 .funnel {
-    border-top: 1px solid var(--line);
     margin-top: 30px;
-    padding-top: 25px;
 }
 
 .funnel h3 {
     font-size: 25px;
-    margin-bottom: 7px;
 }
 
-.funnel-note {
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 20px;
-}
-
-.funnel-row {
-    margin-bottom: 15px;
-}
-
-.funnel-label {
-    display: flex;
-    justify-content: space-between;
+.funnel label {
+    display: block;
     font-size: 12px;
-    margin-bottom: 6px;
+    margin-top: 15px;
 }
 
-.funnel-track {
-    background: #e9e1d7;
-    height: 14px;
-    overflow: hidden;
+progress {
+    width: 100%;
+    height: 15px;
+    accent-color: var(--wine);
 }
-
-.funnel-bar {
-    height: 100%;
-    background: var(--wine);
-    transition: width .25s ease;
-}
-
-#barClicks {
-    background: #a47580;
-}
-
-#barOrders {
-    background: #c9a8af;
-}
-
-/* INTERPRETACJA */
 
 .insight {
-    margin-top: 25px;
+    background: #eee7dc;
     border-left: 3px solid var(--wine);
-    background: #f2ebe3;
     padding: 16px;
-}
-
-.insight h4 {
-    margin: 0 0 8px;
-    color: var(--wine);
-    font-size: 12px;
+    margin-top: 25px;
+    font-size: 13px;
 }
 
 .insight p {
-    font-size: 12px;
-    color: var(--muted);
+    margin-bottom: 0;
 }
 
-.lab-footer {
-    padding: 20px 30px;
+.note {
+    margin-top: 25px;
     font-size: 11px;
-    color: var(--muted);
-    border-top: 1px solid var(--line);
 }
 
-/* DOŚWIADCZENIE */
+/* KOMPETENCJE */
 
-.experience {
+.experience-grid {
     display: grid;
-    grid-template-columns: .85fr 1.15fr;
-    gap: 65px;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
 }
 
 .timeline article {
@@ -708,59 +561,32 @@ input[type="range"] {
     border-top: 1px solid var(--line);
 }
 
-.timeline article:last-child {
-    border-bottom: 1px solid var(--line);
-}
-
 .timeline h3 {
-    font-size: 27px;
-    margin: 6px 0;
+    font-size: 26px;
+    margin-top: 8px;
 }
 
 .timeline p {
-    color: var(--muted);
     font-size: 14px;
 }
 
-/* FAQ */
-
-.faq {
-    margin-top: 30px;
-    max-width: 900px;
-}
-
-.faq details {
-    padding: 20px 0;
-}
-
-.faq summary {
-    font-size: 16px;
-    color: var(--ink);
-}
-
-.faq p {
-    color: var(--muted);
-    padding: 15px 0 0;
-}
-
-/* CYTAT */
+/* FILOZOFIA */
 
 .quote {
     text-align: center;
-    background: #eae2d7;
     padding: 80px 7%;
+    background: #eae2d7;
 }
 
 .quote h2 {
-    max-width: 1000px;
+    max-width: 950px;
     margin: 20px auto 0;
-    font-size: clamp(33px, 5vw, 65px);
 }
 
-/* KONTAKT */
+/* STOPKA */
 
 .contact {
-    padding: 85px 0 30px;
+    padding: 80px 0 30px;
     background: #252321;
     color: #f8f2e8;
 }
@@ -770,34 +596,31 @@ input[type="range"] {
 }
 
 .contact p {
-    color: #cbc1b6;
-    margin: 20px 0;
-    max-width: 600px;
+    color: #c8bfb4;
 }
 
 .contact .cta {
     background: #f5eee4;
-    color: var(--ink);
+    color: #252321;
 }
 
 .footer {
-    border-top: 1px solid #ffffff30;
-    margin-top: 60px;
-    padding-top: 20px;
     display: flex;
     justify-content: space-between;
-    gap: 15px;
     flex-wrap: wrap;
+    gap: 15px;
+    border-top: 1px solid #ffffff30;
+    padding-top: 20px;
+    margin-top: 50px;
     font-size: 11px;
-    color: #c8bfb4;
 }
 
 /* ANIMACJE */
 
 .js .reveal {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity .7s, transform .7s;
+    transform: translateY(18px);
+    transition: opacity 0.7s, transform 0.7s;
 }
 
 .js .reveal.visible {
@@ -805,28 +628,16 @@ input[type="range"] {
     transform: none;
 }
 
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-summary:focus-visible {
-    outline: 2px solid #a47580;
-    outline-offset: 5px;
-}
+/* TELEFON */
 
-/* TELEFONY I TABLETY */
-
-@media(max-width: 850px) {
+@media (max-width: 800px) {
 
     .hero-grid,
     .about-grid,
-    .experience,
-    .dashboard-grid {
+    .lab-grid,
+    .experience-grid {
         grid-template-columns: 1fr;
         gap: 30px;
-    }
-
-    .hero-grid {
-        padding: 40px 0;
     }
 
     .hero-art {
@@ -837,21 +648,16 @@ summary:focus-visible {
         font-size: 32vw;
     }
 
-    .controls {
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-    }
-
-    .dashboard-grid {
-        gap: 0;
+    .hero-grid {
+        padding: 35px 0;
     }
 
     .section,
-    .lab-section {
-        padding: 60px 0;
+    .lab {
+        padding: 55px 0;
     }
 
-    .menu-button {
+    .menu {
         display: block;
     }
 
@@ -862,10 +668,10 @@ summary:focus-visible {
         left: 0;
         right: 0;
         background: var(--paper);
-        border-bottom: 1px solid var(--line);
         padding: 25px 6%;
         flex-direction: column;
         align-items: flex-start;
+        border-bottom: 1px solid var(--line);
     }
 
     nav.open {
@@ -873,61 +679,42 @@ summary:focus-visible {
     }
 }
 
-@media(max-width: 550px) {
+@media (max-width: 550px) {
 
     .projects {
         grid-template-columns: 1fr;
     }
 
-    .hero {
-        padding-top: 35px;
+    .lab-panel {
+        padding: 18px;
     }
 
-    .hero-bottom {
+    .lab-heading {
         flex-wrap: wrap;
-    }
-
-    .hero-top {
-        font-size: 9px;
-    }
-
-    .hero-copy p {
-        font-size: 16px;
-    }
-
-    .dashboard-header,
-    .controls,
-    .results,
-    .lab-footer {
-        padding: 20px;
-    }
-
-    .dashboard-header {
-        flex-wrap: wrap;
-    }
-
-    .metrics {
-        gap: 8px;
     }
 
     .metric {
         padding: 12px;
     }
 
-    .metric-number {
+    .metric strong {
         font-size: 23px;
+    }
+
+    .hero-top {
+        font-size: 9px;
     }
 }
 
-@media(prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
 
     html {
         scroll-behavior: auto;
     }
 
-    *, *::before, *::after {
-        transition: none !important;
+    * {
         animation: none !important;
+        transition: none !important;
     }
 
     .js .reveal {
@@ -941,7 +728,7 @@ summary:focus-visible {
 
 <body>
 
-<div id="progress"></div>
+<div id="progress" aria-hidden="true"></div>
 
 <!-- NAWIGACJA -->
 
@@ -950,10 +737,10 @@ summary:focus-visible {
     <div class="wrap navigation">
 
         <a class="logo" href="#home">
-            pk<span>.</span>
+            cp<span>.</span>
         </a>
 
-        <button class="menu-button"
+        <button class="menu"
                 aria-expanded="false"
                 aria-controls="navigation">
             Menu ☰
@@ -961,11 +748,12 @@ summary:focus-visible {
 
         <nav id="navigation">
 
-            <a href="#about">O mnie</a>
+            <a href="#about">Koncepcja</a>
             <a href="#work">Projekty</a>
-            <a href="#experience">Doświadczenie</a>
-            <a class="nav-lab" href="#lab">Creative Lab ↗</a>
-            <a href="#contact">Kontakt</a>
+            <a href="#skills">Kompetencje</a>
+            <a class="nav-lab" href="#lab">
+                Creative Lab ↗
+            </a>
 
         </nav>
 
@@ -981,7 +769,7 @@ summary:focus-visible {
 
     <div class="hero-top eyebrow">
         <span>Independent creative portfolio</span>
-        <span>Poland · 2026</span>
+        <span>Demo edition</span>
     </div>
 
     <div class="hero-grid">
@@ -993,30 +781,30 @@ summary:focus-visible {
             </span>
 
             <h1>
-                Pamela<br>
-                <em>Kicińska.</em>
+                Creative<br>
+                <em>Portfolio.</em>
             </h1>
 
             <p>
-                Łączę wrażliwość estetyczną z myśleniem
-                strategicznym. Tworzę komunikację,
-                która buduje relacje między markami
-                a ludźmi.
+                Przestrzeń, w której kreatywność
+                spotyka się ze strategią,
+                technologią i świadomym
+                projektowaniem doświadczeń.
             </p>
 
             <a class="cta" href="#work">
-                Odkryj moje projekty ↗
+                Odkryj projekty ↗
             </a>
 
         </div>
 
         <div class="hero-art">
 
-            <div class="monogram">PK</div>
+            <div class="monogram">CP</div>
 
             <div class="art-caption">
                 <span>Creative<br>perspective</span>
-                <span>EST. 2026</span>
+                <span>01 / 04</span>
             </div>
 
         </div>
@@ -1025,18 +813,18 @@ summary:focus-visible {
 
     <div class="hero-bottom">
         <span>Strategia. Estetyka. Znaczenie.</span>
-        <a href="#about">Poznaj mnie bliżej ↓</a>
+        <a href="#about">Odkryj więcej ↓</a>
     </div>
 
 </section>
 
-<!-- O MNIE -->
+<!-- KONCEPCJA -->
 
 <section class="section wrap reveal" id="about">
 
     <div class="section-label eyebrow">
-        <span>01 / O mnie</span>
-        <span>About</span>
+        <span>01 / Koncepcja</span>
+        <span>Creative perspective</span>
     </div>
 
     <div class="about-grid">
@@ -1046,27 +834,18 @@ summary:focus-visible {
             <em>Świadome działanie.</em>
         </h2>
 
-        <div class="about-copy">
+        <div>
 
             <p>
-                Jestem specjalistką od tworzenia treści
-                i komunikacji cyfrowej oraz studentką
-                zarządzania na Uniwersytecie Gdańskim.
+                Demonstracyjne portfolio poświęcone
+                marketingowi, komunikacji cyfrowej
+                i nowoczesnym technologiom.
             </p>
 
             <p>
-                Interesuje mnie przestrzeń, w której
-                spotykają się marketing, psychologia
-                konsumenta, design i nowe technologie.
-                Lubię przekładać pomysły na konkretne
-                działania, które wspierają cele biznesowe.
-            </p>
-
-            <p>
-                W swojej pracy łączę kreatywność
-                z podejściem analitycznym, dbając
-                zarówno o estetykę komunikacji,
-                jak i jej znaczenie dla odbiorcy.
+                Jego koncepcja opiera się na
+                połączeniu wrażliwości estetycznej,
+                myślenia biznesowego i analizy danych.
             </p>
 
             <div class="tags">
@@ -1076,7 +855,7 @@ summary:focus-visible {
                 <span class="tag">Social Media</span>
                 <span class="tag">E-commerce</span>
                 <span class="tag">Generative AI</span>
-                <span class="tag">Consumer Experience</span>
+                <span class="tag">Digital Innovation</span>
 
             </div>
 
@@ -1091,8 +870,8 @@ summary:focus-visible {
 <section class="section wrap reveal" id="work">
 
     <div class="section-label eyebrow">
-        <span>02 / Wybrane projekty</span>
-        <span>Selected work</span>
+        <span>02 / Projekty</span>
+        <span>Selected concepts</span>
     </div>
 
     <h2>
@@ -1100,10 +879,8 @@ summary:focus-visible {
         do <em>realizacji.</em>
     </h2>
 
-    <p class="section-intro">
-        Wybrane obszary mojej pracy zawodowej.
-        Kreatywność w służbie komunikacji,
-        doświadczenia konsumenta i celów biznesowych.
+    <p>
+        Przykładowe koncepcje projektów marketingowych.
     </p>
 
     <div class="projects">
@@ -1112,32 +889,25 @@ summary:focus-visible {
 
             <div class="project-art p1">
                 <small>01 / BRAND COMMUNICATION</small>
-                <strong>LANZALOE</strong>
+                <strong>Brand<br>concept.</strong>
             </div>
 
-            <div class="project-info">
+            <h3>Komunikacja marki</h3>
 
-                <div class="eyebrow">Brand & Content</div>
+            <p>
+                Budowanie spójnego i świadomego
+                wizerunku marki.
+            </p>
 
-                <h3>Piękno w komunikacji</h3>
-
+            <details>
+                <summary>Poznaj koncepcję</summary>
                 <p>
-                    Tworzenie komunikacji i wizualnej
-                    narracji marki kosmetycznej.
+                    Copywriting, storytelling,
+                    identyfikacja wizualna,
+                    komunikacja produktowa
+                    oraz social media.
                 </p>
-
-                <details>
-                    <summary>Poznaj zakres działań</summary>
-                    <p>
-                        Copywriting, grafiki, krótkie
-                        materiały wideo, social media,
-                        komunikacja produktowa
-                        oraz tworzenie treści wspierających
-                        rozpoznawalność marki.
-                    </p>
-                </details>
-
-            </div>
+            </details>
 
         </article>
 
@@ -1145,30 +915,24 @@ summary:focus-visible {
 
             <div class="project-art p2">
                 <small>02 / CREATIVE CAMPAIGN</small>
-                <strong>The gifting<br><i>edit.</i></strong>
+                <strong>Creative<br><i>direction.</i></strong>
             </div>
 
-            <div class="project-info">
+            <h3>Kampanie kreatywne</h3>
 
-                <div class="eyebrow">Creative Campaigns</div>
+            <p>
+                Połączenie emocji, estetyki
+                i komunikacji sprzedażowej.
+            </p>
 
-                <h3>Storytelling sprzedażowy</h3>
-
+            <details>
+                <summary>Poznaj koncepcję</summary>
                 <p>
-                    Koncepcje komunikacji zestawów
-                    prezentowych i kampanii sezonowych.
+                    Kampanie sezonowe, materiały
+                    reklamowe, koncepcje wizualne
+                    oraz marketing treści.
                 </p>
-
-                <details>
-                    <summary>Poznaj zakres działań</summary>
-                    <p>
-                        Koncepcje kreatywne, wizualizacje
-                        produktów, newslettery, materiały
-                        reklamowe oraz komunikaty promocyjne.
-                    </p>
-                </details>
-
-            </div>
+            </details>
 
         </article>
 
@@ -1179,27 +943,20 @@ summary:focus-visible {
                 <strong>Digital<br>experience.</strong>
             </div>
 
-            <div class="project-info">
+            <h3>Doświadczenie zakupowe</h3>
 
-                <div class="eyebrow">E-commerce</div>
+            <p>
+                Projektowanie komunikacji
+                w środowisku cyfrowym.
+            </p>
 
-                <h3>Doświadczenie zakupowe</h3>
-
+            <details>
+                <summary>Poznaj koncepcję</summary>
                 <p>
-                    Prezentacja produktów i rozwój
-                    komunikacji w środowisku cyfrowym.
+                    E-commerce, SEO, treści produktowe
+                    oraz doświadczenia konsumentów.
                 </p>
-
-                <details>
-                    <summary>Poznaj zakres działań</summary>
-                    <p>
-                        PrestaShop, Allegro, opisy produktów,
-                        SEO, materiały wizualne i treści
-                        wspierające proces zakupowy.
-                    </p>
-                </details>
-
-            </div>
+            </details>
 
         </article>
 
@@ -1210,28 +967,21 @@ summary:focus-visible {
                 <strong>Human<br>× AI</strong>
             </div>
 
-            <div class="project-info">
+            <h3>Nowa perspektywa</h3>
 
-                <div class="eyebrow">AI & Technology</div>
+            <p>
+                Eksplorowanie możliwości
+                nowych technologii.
+            </p>
 
-                <h3>Nowa perspektywa</h3>
-
+            <details>
+                <summary>Poznaj koncepcję</summary>
                 <p>
-                    Eksplorowanie zastosowań generatywnej
-                    sztucznej inteligencji w marketingu.
+                    Generatywna sztuczna inteligencja,
+                    narzędzia cyfrowe i innowacje
+                    w marketingu.
                 </p>
-
-                <details>
-                    <summary>Poznaj zakres działań</summary>
-                    <p>
-                        Rozwój kompetencji cyfrowych,
-                        eksperymentowanie z narzędziami AI
-                        i poszukiwanie nowych sposobów
-                        tworzenia wartości dla odbiorców.
-                    </p>
-                </details>
-
-            </div>
+            </details>
 
         </article>
 
@@ -1239,20 +989,15 @@ summary:focus-visible {
 
 </section>
 
-<!-- INTERAKTYWNE CREATIVE LAB -->
+<!-- INTERAKTYWNY KALKULATOR -->
 
-<section class="lab-section" id="lab">
+<section class="lab" id="lab">
 
-    <div class="wrap reveal">
+    <div class="wrap">
 
         <div class="section-label eyebrow">
             <span>03 / Creative Lab</span>
             <span>Interactive experience</span>
-        </div>
-
-        <div class="lab-badge">
-            <span class="live-dot"></span>
-            Interactive project
         </div>
 
         <h2>
@@ -1260,52 +1005,38 @@ summary:focus-visible {
             meets <em>data.</em>
         </h2>
 
-        <p class="lab-description">
-            Marketing to nie tylko estetyka.
-            To również liczby, decyzje i świadome
-            zarządzanie budżetem. Przygotowałam
-            interaktywny symulator, który pokazuje,
-            jak poszczególne parametry wpływają
-            na potencjalną efektywność kampanii.
-            Zmień ustawienia i obserwuj rezultaty.
+        <p>
+            Zmień parametry kampanii reklamowej
+            i sprawdź, jak wpływają na jej
+            potencjalne rezultaty.
         </p>
 
-        <div class="dashboard">
+        <div class="lab-panel">
 
-            <div class="dashboard-header">
+            <div class="lab-heading">
 
-                <div>
-                    <h3>Campaign Performance Simulator</h3>
-                    <p>PK. Creative Lab / Project 001</p>
-                </div>
+                <h3>
+                    Campaign Performance Simulator
+                </h3>
 
-                <button class="reset" id="reset">
+                <button class="reset"
+                        type="button"
+                        id="reset">
                     Resetuj ustawienia ↻
                 </button>
 
             </div>
 
-            <div class="dashboard-grid">
+            <div class="lab-grid">
 
-                <!-- PARAMETRY -->
+                <div>
 
-                <div class="controls">
+                    <div class="control">
 
-                    <div class="controls-title">
-                        01 / Parametry kampanii
-                    </div>
-
-                    <div class="control-group">
-
-                        <div class="control-label">
-                            <label for="budget">
-                                Budżet reklamowy
-                            </label>
-                            <output id="budgetValue"
-                                    class="control-value">
-                                3 000 zł
-                            </output>
-                        </div>
+                        <label for="budget">
+                            Budżet reklamowy
+                            <output id="budgetValue"></output>
+                        </label>
 
                         <input type="range"
                                id="budget"
@@ -1314,26 +1045,16 @@ summary:focus-visible {
                                step="100"
                                value="3000">
 
-                        <div class="range-limits">
-                            <span>500 zł</span>
-                            <span>20 000 zł</span>
-                        </div>
-
                     </div>
 
-                    <div class="control-group">
+                    <div class="control">
 
-                        <div class="control-label">
-                            <label for="cpm">CPM</label>
-                            <output id="cpmValue"
-                                    class="control-value">
-                                25 zł
-                            </output>
-                        </div>
+                        <label for="cpm">
+                            CPM
+                            <output id="cpmValue"></output>
+                        </label>
 
-                        <p class="control-help">
-                            Koszt 1000 wyświetleń reklamy
-                        </p>
+                        <p>Koszt 1000 wyświetleń.</p>
 
                         <input type="range"
                                id="cpm"
@@ -1342,26 +1063,16 @@ summary:focus-visible {
                                step="1"
                                value="25">
 
-                        <div class="range-limits">
-                            <span>5 zł</span>
-                            <span>100 zł</span>
-                        </div>
-
                     </div>
 
-                    <div class="control-group">
+                    <div class="control">
 
-                        <div class="control-label">
-                            <label for="ctr">CTR</label>
-                            <output id="ctrValue"
-                                    class="control-value">
-                                2,0%
-                            </output>
-                        </div>
+                        <label for="ctr">
+                            CTR
+                            <output id="ctrValue"></output>
+                        </label>
 
-                        <p class="control-help">
-                            Odsetek wyświetleń zakończonych kliknięciem
-                        </p>
+                        <p>Współczynnik kliknięć.</p>
 
                         <input type="range"
                                id="ctr"
@@ -1370,27 +1081,18 @@ summary:focus-visible {
                                step="0.1"
                                value="2">
 
-                        <div class="range-limits">
-                            <span>0,5%</span>
-                            <span>8%</span>
-                        </div>
-
                     </div>
 
-                    <div class="control-group">
+                    <div class="control">
 
-                        <div class="control-label">
-                            <label for="cvr">
-                                Współczynnik konwersji
-                            </label>
-                            <output id="cvrValue"
-                                    class="control-value">
-                                3,0%
-                            </output>
-                        </div>
+                        <label for="cvr">
+                            Konwersja
+                            <output id="cvrValue"></output>
+                        </label>
 
-                        <p class="control-help">
-                            Odsetek kliknięć zakończonych zakupem
+                        <p>
+                            Odsetek kliknięć
+                            zakończonych zakupem.
                         </p>
 
                         <input type="range"
@@ -1400,28 +1102,14 @@ summary:focus-visible {
                                step="0.1"
                                value="3">
 
-                        <div class="range-limits">
-                            <span>0,5%</span>
-                            <span>10%</span>
-                        </div>
-
                     </div>
 
-                    <div class="control-group">
+                    <div class="control">
 
-                        <div class="control-label">
-                            <label for="aov">
-                                Średnia wartość zamówienia
-                            </label>
-                            <output id="aovValue"
-                                    class="control-value">
-                                150 zł
-                            </output>
-                        </div>
-
-                        <p class="control-help">
-                            AOV – Average Order Value
-                        </p>
+                        <label for="aov">
+                            Średnia wartość zamówienia
+                            <output id="aovValue"></output>
+                        </label>
 
                         <input type="range"
                                id="aov"
@@ -1430,212 +1118,94 @@ summary:focus-visible {
                                step="10"
                                value="150">
 
-                        <div class="range-limits">
-                            <span>30 zł</span>
-                            <span>500 zł</span>
-                        </div>
-
                     </div>
 
                 </div>
 
-                <!-- WYNIKI -->
-
-                <div class="results" aria-live="polite">
-
-                    <div class="results-title">
-                        02 / Szacowane rezultaty
-                    </div>
+                <div>
 
                     <div class="metrics">
 
                         <div class="metric featured">
-
-                            <span class="metric-label">
-                                ROAS
-                            </span>
-
-                            <div class="metric-number"
-                                 id="roasResult">3,60×</div>
-
-                            <div class="metric-description">
-                                Przychód na 1 zł wydatków reklamowych
-                            </div>
-
+                            <span>ROAS</span>
+                            <strong id="roas"></strong>
                         </div>
 
                         <div class="metric featured">
-
-                            <span class="metric-label">
-                                Szacowane przychody
-                            </span>
-
-                            <div class="metric-number"
-                                 id="revenueResult">
-                                10 800 zł
-                            </div>
-
-                            <div class="metric-description">
-                                Wartość zamówień
-                            </div>
-
+                            <span>Szacowany przychód</span>
+                            <strong id="revenue"></strong>
                         </div>
 
                         <div class="metric">
-
-                            <span class="metric-label">
-                                Wyświetlenia
-                            </span>
-
-                            <div class="metric-number"
-                                 id="impressionsResult">
-                                120 000
-                            </div>
-
+                            <span>Wyświetlenia</span>
+                            <strong id="impressions"></strong>
                         </div>
 
                         <div class="metric">
-
-                            <span class="metric-label">
-                                Kliknięcia
-                            </span>
-
-                            <div class="metric-number"
-                                 id="clicksResult">
-                                2 400
-                            </div>
-
+                            <span>Kliknięcia</span>
+                            <strong id="clicks"></strong>
                         </div>
 
                         <div class="metric">
-
-                            <span class="metric-label">
-                                Szacowane zamówienia
-                            </span>
-
-                            <div class="metric-number"
-                                 id="ordersResult">72</div>
-
+                            <span>Szacowane zamówienia</span>
+                            <strong id="orders"></strong>
                         </div>
 
                         <div class="metric">
-
-                            <span class="metric-label">
-                                CPA – koszt zamówienia
-                            </span>
-
-                            <div class="metric-number"
-                                 id="cpaResult">
-                                41,67 zł
-                            </div>
-
+                            <span>CPA — koszt zamówienia</span>
+                            <strong id="cpa"></strong>
                         </div>
 
                         <div class="metric">
-
-                            <span class="metric-label">
-                                CPC – koszt kliknięcia
-                            </span>
-
-                            <div class="metric-number"
-                                 id="cpcResult">
-                                1,25 zł
-                            </div>
-
+                            <span>CPC — koszt kliknięcia</span>
+                            <strong id="cpc"></strong>
                         </div>
 
                         <div class="metric">
-
-                            <span class="metric-label">
-                                Przychód minus reklama
-                            </span>
-
-                            <div class="metric-number"
-                                 id="balanceResult">
-                                7 800 zł
-                            </div>
-
-                            <div class="metric-description">
-                                Przed pozostałymi kosztami
-                            </div>
-
+                            <span>Przychód minus reklama</span>
+                            <strong id="balance"></strong>
                         </div>
 
                     </div>
-
-                    <!-- LEJEK -->
 
                     <div class="funnel">
 
                         <h3>Conversion funnel</h3>
 
-                        <p class="funnel-note">
-                            Udział kolejnych etapów
-                            w liczbie wyświetleń reklamy.
-                            Skala liniowa.
-                        </p>
+                        <label for="funnel1">
+                            Wyświetlenia — 100%
+                        </label>
 
-                        <div class="funnel-row">
+                        <progress id="funnel1"
+                                  max="100"
+                                  value="100">
+                        </progress>
 
-                            <div class="funnel-label">
-                                <span>01. Wyświetlenia</span>
-                                <span id="funnelImpressions">
-                                    120 000
-                                </span>
-                            </div>
+                        <label for="funnel2">
+                            Kliknięcia
+                        </label>
 
-                            <div class="funnel-track">
-                                <div class="funnel-bar"
-                                     style="width:100%">
-                                </div>
-                            </div>
+                        <progress id="funnel2"
+                                  max="100"
+                                  value="0">
+                        </progress>
 
-                        </div>
+                        <label for="funnel3">
+                            Zamówienia
+                        </label>
 
-                        <div class="funnel-row">
-
-                            <div class="funnel-label">
-                                <span>02. Kliknięcia</span>
-                                <span id="funnelClicks">
-                                    2 400
-                                </span>
-                            </div>
-
-                            <div class="funnel-track">
-                                <div class="funnel-bar"
-                                     id="barClicks">
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <div class="funnel-row">
-
-                            <div class="funnel-label">
-                                <span>03. Zamówienia</span>
-                                <span id="funnelOrders">
-                                    72
-                                </span>
-                            </div>
-
-                            <div class="funnel-track">
-                                <div class="funnel-bar"
-                                     id="barOrders">
-                                </div>
-                            </div>
-
-                        </div>
+                        <progress id="funnel3"
+                                  max="100"
+                                  value="0">
+                        </progress>
 
                     </div>
 
                     <div class="insight">
 
-                        <h4>Strategic insight ↗</h4>
+                        <strong>Strategic insight ↗</strong>
 
-                        <p id="insightText">
-                            Zmień parametry kampanii,
-                            aby poznać interpretację wyników.
-                        </p>
+                        <p id="insight"></p>
 
                     </div>
 
@@ -1643,14 +1213,13 @@ summary:focus-visible {
 
             </div>
 
-            <div class="lab-footer">
-                Autorska demonstracja edukacyjna.
-                Wyniki opierają się na uproszczonym modelu
-                matematycznym i nie stanowią prognozy
-                rzeczywistych rezultatów kampanii.
-                ROAS nie uwzględnia wszystkich kosztów
-                prowadzenia działalności.
-            </div>
+            <p class="note">
+                Symulacja edukacyjna, nie prognoza
+                rzeczywistych wyników kampanii.
+                ROAS nie jest zyskiem.
+                Wszystkie obliczenia odbywają się
+                lokalnie w przeglądarce.
+            </p>
 
         </div>
 
@@ -1658,16 +1227,16 @@ summary:focus-visible {
 
 </section>
 
-<!-- DOŚWIADCZENIE -->
+<!-- KOMPETENCJE -->
 
-<section class="section wrap reveal" id="experience">
+<section class="section wrap reveal" id="skills">
 
     <div class="section-label eyebrow">
-        <span>04 / Doświadczenie i rozwój</span>
-        <span>Background</span>
+        <span>04 / Kompetencje</span>
+        <span>Areas of exploration</span>
     </div>
 
-    <div class="experience">
+    <div class="experience-grid">
 
         <div>
 
@@ -1676,10 +1245,9 @@ summary:focus-visible {
                 <em>w rozwoju.</em>
             </h2>
 
-            <p class="section-intro">
-                Łączę praktykę zawodową z edukacją
-                i świadomym rozwojem kompetencji
-                biznesowych oraz cyfrowych.
+            <p>
+                Przykładowe obszary kompetencji
+                współczesnego marketingu.
             </p>
 
         </div>
@@ -1688,157 +1256,57 @@ summary:focus-visible {
 
             <article>
 
-                <span class="eyebrow muted">
-                    Doświadczenie zawodowe
-                </span>
+                <span class="eyebrow">01 / Strategy</span>
 
-                <h3>LANZALOE</h3>
+                <h3>Marketing i strategia</h3>
 
                 <p>
-                    Social Media & Content · E-commerce
-                    · Komunikacja marki
+                    Komunikacja marki, analiza potrzeb,
+                    zachowania konsumentów.
                 </p>
 
             </article>
 
             <article>
 
-                <span class="eyebrow muted">
-                    Edukacja
-                </span>
+                <span class="eyebrow">02 / Creativity</span>
 
-                <h3>Uniwersytet Gdański</h3>
-
-                <p>Zarządzanie · Marketing</p>
-
-            </article>
-
-            <article>
-
-                <span class="eyebrow muted">
-                    Kompetencje cyfrowe
-                </span>
-
-                <h3>Google & SGH</h3>
-
-                <p>Umiejętności Jutra: AI</p>
-
-            </article>
-
-            <article>
-
-                <span class="eyebrow muted">
-                    Certyfikacja
-                </span>
-
-                <h3>HubSpot Academy</h3>
-
-                <p>Inbound Sales</p>
-
-            </article>
-
-            <article>
-
-                <span class="eyebrow muted">
-                    Mentoring
-                </span>
-
-                <h3>IT for SHE</h3>
+                <h3>Creative design</h3>
 
                 <p>
-                    Rozwój zawodowy i kompetencje
-                    technologiczne
+                    Projektowanie wizualne,
+                    storytelling i content marketing.
+                </p>
+
+            </article>
+
+            <article>
+
+                <span class="eyebrow">03 / Commerce</span>
+
+                <h3>Digital commerce</h3>
+
+                <p>
+                    E-commerce, SEO i doświadczenia
+                    zakupowe.
+                </p>
+
+            </article>
+
+            <article>
+
+                <span class="eyebrow">04 / Innovation</span>
+
+                <h3>AI & Technology</h3>
+
+                <p>
+                    Technologie generatywne,
+                    automatyzacja i narzędzia cyfrowe.
                 </p>
 
             </article>
 
         </div>
-
-    </div>
-
-</section>
-
-<!-- PYTANIA I ODPOWIEDZI -->
-
-<section class="section wrap reveal">
-
-    <div class="section-label eyebrow">
-        <span>05 / Moja perspektywa</span>
-        <span>Get to know me</span>
-    </div>
-
-    <h2>
-        Poznaj mnie<br>
-        <em>trochę bliżej.</em>
-    </h2>
-
-    <div class="faq">
-
-        <details>
-
-            <summary>
-                Co wyróżnia mnie jako specjalistkę?
-            </summary>
-
-            <p>
-                Umiejętność łączenia wrażliwości
-                estetycznej z myśleniem biznesowym.
-                Interesuje mnie nie tylko to, jak
-                wygląda komunikacja, ale przede wszystkim
-                dlaczego działa i jakie potrzeby odbiorcy
-                pomaga zaspokoić.
-            </p>
-
-        </details>
-
-        <details>
-
-            <summary>
-                Jak podchodzę do tworzenia kampanii?
-            </summary>
-
-            <p>
-                Zaczynam od zrozumienia odbiorcy,
-                charakteru marki i celu biznesowego.
-                Następnie przekładam te założenia
-                na koncepcję kreatywną, komunikację
-                wizualną i odpowiednio dobrane kanały.
-            </p>
-
-        </details>
-
-        <details>
-
-            <summary>
-                Jak wykorzystuję sztuczną inteligencję?
-            </summary>
-
-            <p>
-                Traktuję AI jako narzędzie wspierające
-                kreatywność, analizę i efektywność pracy.
-                Dbam przy tym o świadomą kontrolę
-                nad jakością i wiarygodnością
-                końcowego rezultatu.
-            </p>
-
-        </details>
-
-        <details>
-
-            <summary>
-                W jakim kierunku chcę się rozwijać?
-            </summary>
-
-            <p>
-                Interesują mnie projekty, które łączą
-                marketing, strategię, doświadczenie
-                konsumenta i technologię.
-                Chcę rozwijać kompetencje pozwalające
-                tworzyć wartościowe rozwiązania
-                dla marek i ich odbiorców.
-            </p>
-
-        </details>
 
     </div>
 
@@ -1848,48 +1316,34 @@ summary:focus-visible {
 
 <section class="quote">
 
-    <span class="eyebrow"
-          style="color:var(--wine)">
-        Creative philosophy
-    </span>
+    <span class="eyebrow">Creative philosophy</span>
 
     <h2>
-        Wierzę, że dobry marketing zaczyna się
+        Dobry marketing zaczyna się
         od zrozumienia <em>człowieka.</em>
     </h2>
 
 </section>
 
-<!-- KONTAKT -->
+<!-- STOPKA -->
 
-<section class="contact" id="contact">
+<section class="contact">
 
     <div class="wrap">
 
         <span class="eyebrow">
-            06 / Let's connect
+            Independent creative concept
         </span>
 
-        <h2 style="margin-top:20px">
-            Stwórzmy coś<br>
-            <em>wartościowego.</em>
+        <h2>
+            Creativity with<br>
+            <em>intention.</em>
         </h2>
 
         <p>
-            Jestem otwarta na projekty na styku
-            marketingu, strategii, komunikacji
-            i technologii.
-        </p>
-
-        <!--
-        Po uzupełnieniu adresu e-mail
-        możesz dodać tutaj link mailto.
-        Tutaj można również umieścić LinkedIn
-        oraz przycisk pobrania CV.
-        -->
-
-        <p style="font-size:13px">
-            Dane kontaktowe zostaną uzupełnione.
+            Anonimowy projekt demonstracyjny
+            poświęcony marketingowi,
+            kreatywności i technologii.
         </p>
 
         <a class="cta" href="#lab">
@@ -1898,7 +1352,7 @@ summary:focus-visible {
 
         <div class="footer">
 
-            <span>© 2026 Pamela Kicińska</span>
+            <span>© Creative Portfolio</span>
 
             <a href="#home">
                 Powrót na górę ↑
@@ -1916,78 +1370,73 @@ summary:focus-visible {
 
 <script>
 
-/* FORMATOWANIE LICZB */
-
-const formatNumber = new Intl.NumberFormat(
-    'pl-PL',
-    { maximumFractionDigits: 0 }
-);
-
-const formatMoney = new Intl.NumberFormat(
-    'pl-PL',
-    {
-        style: 'currency',
-        currency: 'PLN',
-        maximumFractionDigits: 0
-    }
-);
-
-const formatMoneyPrecise = new Intl.NumberFormat(
-    'pl-PL',
-    {
-        style: 'currency',
-        currency: 'PLN',
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    }
-);
-
-const formatDecimal = new Intl.NumberFormat(
-    'pl-PL',
-    {
-        minimumFractionDigits: 1,
-        maximumFractionDigits: 1
-    }
-);
-
-const formatRoas = new Intl.NumberFormat(
-    'pl-PL',
-    {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    }
-);
+"use strict";
 
 const get = id => document.getElementById(id);
 
-/* SYMULATOR KAMPANII */
+const ids = [
+    "budget",
+    "cpm",
+    "ctr",
+    "cvr",
+    "aov"
+];
 
-function calculateCampaign() {
+const defaults = [
+    3000,
+    25,
+    2,
+    3,
+    150
+];
 
-    const budget = Number(get('budget').value);
-    const cpm = Number(get('cpm').value);
-    const ctr = Number(get('ctr').value);
-    const cvr = Number(get('cvr').value);
-    const aov = Number(get('aov').value);
+function number(value, decimals = 0) {
 
-    // Aktualizacja parametrów
+    return value.toLocaleString("pl-PL", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+    });
 
-    get('budgetValue').textContent =
-        formatMoney.format(budget);
+}
 
-    get('cpmValue').textContent =
-        formatMoney.format(cpm);
+function money(value, decimals = 0) {
 
-    get('ctrValue').textContent =
-        formatDecimal.format(ctr) + '%';
+    return number(value, decimals) + " zł";
 
-    get('cvrValue').textContent =
-        formatDecimal.format(cvr) + '%';
+}
 
-    get('aovValue').textContent =
-        formatMoney.format(aov);
+/* OBLICZENIA LOKALNE */
 
-    // Obliczenia marketingowe
+function calculate() {
+
+    const values = ids.map(id =>
+        Number(get(id).value)
+    );
+
+    const [budget, cpm, ctr, cvr, aov] = values;
+
+    if (
+        values.some(value =>
+            !Number.isFinite(value) || value <= 0
+        )
+    ) {
+        return;
+    }
+
+    get("budgetValue").textContent =
+        money(budget);
+
+    get("cpmValue").textContent =
+        money(cpm);
+
+    get("ctrValue").textContent =
+        number(ctr, 1) + "%";
+
+    get("cvrValue").textContent =
+        number(cvr, 1) + "%";
+
+    get("aovValue").textContent =
+        money(aov);
 
     const impressions = budget / cpm * 1000;
 
@@ -1997,198 +1446,157 @@ function calculateCampaign() {
 
     const revenue = orders * aov;
 
-    const cpc = budget / clicks;
-
-    const cpa = budget / orders;
-
     const roas = revenue / budget;
 
-    const balance = revenue - budget;
+    get("impressions").textContent =
+        number(impressions);
 
-    // Wyświetlanie rezultatów
+    get("clicks").textContent =
+        number(clicks);
 
-    get('impressionsResult').textContent =
-        formatNumber.format(impressions);
+    get("orders").textContent =
+        number(orders);
 
-    get('clicksResult').textContent =
-        formatNumber.format(clicks);
+    get("revenue").textContent =
+        money(revenue);
 
-    get('ordersResult').textContent =
-        formatNumber.format(orders);
+    get("roas").textContent =
+        number(roas, 2) + "×";
 
-    get('revenueResult').textContent =
-        formatMoney.format(revenue);
+    get("cpc").textContent =
+        money(budget / clicks, 2);
 
-    get('cpcResult').textContent =
-        formatMoneyPrecise.format(cpc);
+    get("cpa").textContent =
+        money(budget / orders, 2);
 
-    get('cpaResult').textContent =
-        formatMoneyPrecise.format(cpa);
+    get("balance").textContent =
+        money(revenue - budget);
 
-    get('roasResult').textContent =
-        formatRoas.format(roas) + '×';
+    get("funnel2").value = ctr;
 
-    get('balanceResult').textContent =
-        formatMoney.format(balance);
-
-    // Aktualizacja lejka
-
-    get('funnelImpressions').textContent =
-        formatNumber.format(impressions);
-
-    get('funnelClicks').textContent =
-        formatNumber.format(clicks);
-
-    get('funnelOrders').textContent =
-        formatNumber.format(orders);
-
-    get('barClicks').style.width =
-        (clicks / impressions * 100) + '%';
-
-    get('barOrders').style.width =
-        (orders / impressions * 100) + '%';
-
-    // Automatyczna interpretacja
-
-    let insight;
+    get("funnel3").value = ctr * cvr / 100;
 
     if (roas < 1) {
 
-        insight =
-        'W tym scenariuszu przychody nie pokrywają ' +
-        'nawet wydatków reklamowych. Sprawdź wpływ ' +
-        'poprawy CTR, współczynnika konwersji lub ' +
-        'obniżenia CPM na efektywność kampanii.';
+        get("insight").textContent =
+            "W tym scenariuszu przychody nie " +
+            "pokrywają wydatków reklamowych. " +
+            "Sprawdź wpływ poprawy CTR, " +
+            "konwersji lub obniżenia CPM.";
 
     } else {
 
-        const requiredMargin = 100 / roas;
-
-        insight =
-        'Każda złotówka wydana na reklamę generuje ' +
-        formatRoas.format(roas) +
-        ' zł szacowanego przychodu. Aby pokryć ' +
-        'koszty reklamy, marża kontrybucyjna przed ' +
-        'reklamą musiałaby wynosić co najmniej ' +
-        formatDecimal.format(requiredMargin) +
-        '% przychodu. Pozostałe koszty stałe ' +
-        'również należy uwzględnić w ocenie rentowności.';
+        get("insight").textContent =
+            "Każda złotówka wydana na reklamę " +
+            "generuje " + number(roas, 2) +
+            " zł szacowanego przychodu. " +
+            "Minimalna marża kontrybucyjna " +
+            "przed reklamą potrzebna do pokrycia " +
+            "jej kosztów wynosi " +
+            number(100 / roas, 1) +
+            "%. Pozostałe koszty również " +
+            "wpływają na rentowność.";
 
     }
 
-    get('insightText').textContent = insight;
-
 }
 
-/* OBSŁUGA SUWAKÓW */
-
-const parameters = [
-    'budget',
-    'cpm',
-    'ctr',
-    'cvr',
-    'aov'
-];
-
-parameters.forEach(id => {
+ids.forEach(id => {
 
     get(id).addEventListener(
-        'input',
-        calculateCampaign
+        "input",
+        calculate
     );
 
 });
 
-/* RESETOWANIE */
+get("reset").addEventListener("click", () => {
 
-get('reset').addEventListener('click', () => {
+    ids.forEach((id, index) => {
 
-    get('budget').value = 3000;
-    get('cpm').value = 25;
-    get('ctr').value = 2;
-    get('cvr').value = 3;
-    get('aov').value = 150;
+        get(id).value = defaults[index];
 
-    calculateCampaign();
+    });
+
+    calculate();
 
 });
 
-calculateCampaign();
+calculate();
 
 /* MENU MOBILNE */
 
-const menuButton =
-    document.querySelector('.menu-button');
+const menu = document.querySelector(".menu");
 
-const navigation =
-    document.querySelector('nav');
+const nav = get("navigation");
 
-menuButton.addEventListener('click', () => {
+menu.addEventListener("click", () => {
 
-    const isOpen =
-        navigation.classList.toggle('open');
+    const open = nav.classList.toggle("open");
 
-    menuButton.setAttribute(
-        'aria-expanded',
-        String(isOpen)
+    menu.setAttribute(
+        "aria-expanded",
+        String(open)
     );
 
 });
 
-navigation.querySelectorAll('a').forEach(link => {
+nav.querySelectorAll("a").forEach(link => {
 
-    link.addEventListener('click', () => {
+    link.addEventListener("click", () => {
 
-        navigation.classList.remove('open');
+        nav.classList.remove("open");
 
-        menuButton.setAttribute(
-            'aria-expanded',
-            'false'
+        menu.setAttribute(
+            "aria-expanded",
+            "false"
         );
 
     });
 
 });
 
-/* PASEK POSTĘPU PRZEWIJANIA */
+/* PASEK PRZEWIJANIA */
 
 function updateProgress() {
-
-    const scrollTop =
-        document.documentElement.scrollTop;
 
     const height =
         document.documentElement.scrollHeight -
         window.innerHeight;
 
-    const progress =
-        height > 0 ? scrollTop / height * 100 : 0;
+    const percent =
+        height > 0
+        ? window.scrollY / height * 100
+        : 0;
 
-    get('progress').style.width =
-        progress + '%';
+    get("progress").style.width =
+        Math.max(0, Math.min(100, percent)) + "%";
 
 }
 
 window.addEventListener(
-    'scroll',
+    "scroll",
     updateProgress,
     { passive: true }
 );
 
-window.addEventListener('resize', updateProgress);
+window.addEventListener(
+    "resize",
+    updateProgress
+);
 
 updateProgress();
 
-/* ANIMACJE PODCZAS PRZEWIJANIA */
+/* ANIMACJE */
 
 if (
-    'IntersectionObserver' in window &&
+    "IntersectionObserver" in window &&
     !window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
+        "(prefers-reduced-motion: reduce)"
     ).matches
 ) {
 
-    document.documentElement.classList.add('js');
+    document.documentElement.classList.add("js");
 
     const observer = new IntersectionObserver(
         entries => {
@@ -2197,7 +1605,7 @@ if (
 
                 if (entry.isIntersecting) {
 
-                    entry.target.classList.add('visible');
+                    entry.target.classList.add("visible");
 
                     observer.unobserve(entry.target);
 
@@ -2211,7 +1619,7 @@ if (
 
     );
 
-    document.querySelectorAll('.reveal')
+    document.querySelectorAll(".reveal")
         .forEach(element => {
 
             observer.observe(element);
